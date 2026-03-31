@@ -1,0 +1,123 @@
+/* Dramatic Background */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #000000, #330000);
+  color: #fff;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Container */
+.container {
+  text-align: center;
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+.poem-container {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+}
+
+.poem-left, .poem-right {
+  flex: 1;
+ padding: 20px;        
+  font-size: 1.0em;     
+  line-height: 1.5; 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.poem-left {
+  background: radial-gradient(circle, #000000, #330000);
+  color: white;
+  text-align: right; /* 👈 aligns toward center */
+}
+
+.poem-right {
+  background: radial-gradient(circle, #110011, #000000);
+  color: white;
+  text-align: left; /* 👈 aligns toward center */
+}
+
+/* Poem animation */
+.line {
+  opacity: 0;
+  transform: translateY(20px);
+  margin: 8px 0;
+  font-size: 1.5em;
+  transition: all 1s ease;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+
+/* Title */
+h1 {
+  font-size: 3em;
+  text-shadow: 0 0 10px #ff3366, 0 0 20px #ff66cc;
+  margin-bottom: 10px;
+}
+
+/* Poem lines */
+.line {
+  opacity: 0;
+  font-size: 1.8em;
+  margin: 15px 0;
+  text-shadow: 0 0 5px #ff3366, 0 0 10px #ff66cc;
+  transition: opacity 1s ease, transform 0.5s ease;
+}
+
+/* Particle stars */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.3; transform: scale(0.5); }
+  to { opacity: 1; transform: scale(1.2); }
+}
+
+#bg-music {
+  display: none;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 10px;
+  color: #ff69b4;
+  opacity: 0.8;
+  animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-400px) scale(1.2);
+    opacity: 0;
+  }
+}
+.music-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
